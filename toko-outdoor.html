@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Majlisoutdoor.id - Sewa & Jual Alat Outdoor Surabaya</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Times New Roman', Times, serif, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fef9e6;
+            color: #2d3e2b;
+        }
+        
+        /* Header / Navigasi */
+        header {
+            background: linear-gradient(135deg, #1e4a2f, #0f2c1c);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-area img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #f4a261;
+        }
+        
+        .logo-area h1 {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #f4a261;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('https://i.pinimg.com/1200x/87/9f/54/879f544eac8717b3ae2c87db88022e14.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-bottom: 5px solid #f4a261;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .hero .badge {
+            display: inline-block;
+            background: #f4a261;
+            color: #1e4a2f;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        /* Container */
+        .container {
+            padding: 3rem 5%;
+            max-width: 1400px;
+            margin: auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+            color: #1e4a2f;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #f4a261;
+            margin: 12px auto 0;
+            border-radius: 5px;
+        }
+        
+        /* Grid produk */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        /* Kartu Produk */
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            padding-bottom: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e9d6b0;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 200px;
+            background-color: #d9cba3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5a4a2a;
+            font-style: italic;
+            font-weight: bold;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card h3 {
+            margin: 1.2rem 0 0.5rem;
+            color: #1e4a2f;
+            font-size: 1.3rem;
+        }
+        
+        .card p {
+            color: #5a5a3e;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+        }
+        
+        .price-tag {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #b4621a;
+            margin-bottom: 1rem;
+            background: #fff1e0;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 50px;
+        }
+        
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 0 1rem;
+        }
+        
+        .btn {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            flex: 1;
+            transition: 0.3s;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .btn-sewa {
+            background-color: #f4a261;
+        }
+        
+        .btn-sewa:hover {
+            background-color: #e07c2c;
+        }
+        
+        .btn-beli {
+            background-color: #2c5e3b;
+        }
+        
+        .btn-beli:hover {
+            background-color: #1e4a2f;
+        }
+        
+        /* Keunggulan (mirip Nona Petualang) */
+        .keunggulan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .keunggulan-item {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-left: 5px solid #f4a261;
+        }
+        
+        .keunggulan-item h4 {
+            color: #1e4a2f;
+            margin-bottom: 8px;
+        }
+        
+        /* Syarat & Ketentuan */
+        .syarat-box {
+            background: #fff8ed;
+            padding: 25px;
+            border-radius: 25px;
+            margin-top: 20px;
+            border: 1px solid #ecdca8;
+        }
+        
+        .syarat-box h3 {
+            color: #b4621a;
+            margin: 20px 0 10px 0;
+        }
+        
+        /* Testimoni */
+        .testimoni-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .testimoni-item {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            border-left: 8px solid #f4a261;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .testimoni-item p {
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+        
+        .testimoni-item h4 {
+            color: #1e4a2f;
+            text-align: right;
+        }
+        
+        /* Form kontak */
+        .form-kontak {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            max-width: 600px;
+            margin: auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #d4c29b;
+            border-radius: 30px;
+            font-family: inherit;
+        }
+        
+        button {
+            background: #1e4a2f;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background: #f4a261;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0f2c1c;
+            color: #d4d9bf;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+        }
+        
+        /* Tombol WA */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .whatsapp-float:hover {
+            background: #128C7E;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            .btn-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="lambang.jpg" alt="logo Majlisoutdoor" onerror="this.src='https://placehold.co/50x50?text=MO'">
+        <h1>Majlisoutdoor.id</h1>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#katalog">Katalog</a></li>
+            <li><a href="#keunggulan">Keunggulan</a></li>
+            <li><a href="#syarat">Syarat</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="beranda" class="hero">
+    <h2>Siap Menjelajah Alam Bebas?</h2>
+    <p>Kami menyediakan berbagai macam perlengkapan mendaki gunung dan camping kualitas terbaik untuk disewa maupun dibeli.</p>
+    <div class="badge">⭐ Buka Setiap Hari • 09.00 - 22.00 ⭐</div>
+</section>
+
+<main class="container" id="katalog">
+    <h2 class="section-title">🏕️ Katalog Alat Outdoor</h2>
+    
+    <div class="grid">
+        <div class="card">
+            <div class="card-img" style="background-image: url('https://placehold.co/400x200?text=Tenda+Dome'); background-size: cover;"> </div>
+            <h3>Tenda Dome Kapasitas 4</h3>
+            <p>Tenda double layer anti badai, cocok untuk rombongan kecil. Awet dan water resistant.</p>
+            <div class="price-tag">Sewa: Rp 45.000/hari | Beli: Rp 650.000</div>
+            <div class="btn-group">
+                <a href="https://wa.me/6281234567890?text=Saya%20mau%20sewa%20Tenda%20Dome" class="btn btn-sewa" target="_blank">Sewa</a>
+                <a href="https://wa.me/6281234567890?text=Saya%20mau%20beli%20Tenda%20Dome" class="btn btn-beli" target="_blank">Beli</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img" style="background-image: url('https://placehold.co/400x200?text=Carrier+60L'); background-size: cover;"></div>
+            <h3>Tas Carrier 60L+5L</h3>
+            <p>Backpack tangguh dengan backsystem nyaman untuk pendakian panjang & membawa perlengkapan.</p>
+            <div class="price-tag">Sewa: Rp 30.000/hari | Beli: Rp 850.000</div>
+            <div class="btn-group">
+                <a href="https://wa.me/6281234567890?text=Saya%20mau%20sewa%20Carrier" class="btn btn-sewa" target="_blank">Sewa</a>
+                <a href="https://wa.me/6281234567890?text=Saya%20mau%20beli%20Carrier" class="btn btn-beli" target="_blank">Beli</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img" style="background-image: url('https://placehold.co/400x200?text=Jaket+Gunung'); background-size: cover;"></div>
+            <h3>Jaket Gunung & Windproof</h3>
+            <p>Jaket tebal anti angin, water repellent, cocok untuk pendakian malam hari.</p>
+            <div class="price-tag">Sewa: Rp 25.000/hari | Beli: Rp 350.000</div>
+            <div class="btn-group">
+                <a href="https://wa.me/6281234567890?text=Saya%20mau%20sewa%20Jaket" class="btn btn-sewa" target="_blank">Sewa</a>
+                <a href="https://wa.me/6281234567890?text=Saya%20mau%20beli%20Jaket" class="btn btn-beli" target="_blank">Beli</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img" style="background-image: url('https://placehold.co/400x200?text=Sleeping+Bag'); background-size: cover;"></div>
+            <h3>Sleeping Bag Suhu -5°C</h3>
+            <p>Hangat dan ringan, cocok untuk camping di dataran tinggi.</p>
+            <div class="price-tag">Sewa: Rp 20.000/hari | Beli: Rp 280.000</div>
+            <div class="btn-group">
+                <a href="https://wa.me/6282298146771?text=Saya%20mau%20sewa%20Sleeping%20Bag" class="btn btn-sewa" target="_blank">Sewa</a>
+                <a href="https://wa.me/6282298146771?text=Saya%20mau%20beli%20Sleeping%20Bag" class="btn btn-beli" target="_blank">Beli</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Keunggulan (terinspirasi Nona Petualang) -->
+<section class="container" id="keunggulan">
+    <h2 class="section-title">⭐ Kenapa Pilih Majlisoutdoor?</h2>
+    <div class="keunggulan-grid">
+        <div class="keunggulan-item"><h4>📅 Buka Setiap Hari</h4><p>Termasuk tanggal merah & libur nasional.</p></div>
+        <div class="keunggulan-item"><h4>🧼 Alat Bersih & Wangi</h4><p>Dicuci & disterilkan setiap selesai sewa.</p></div>
+        <div class="keunggulan-item"><h4>🏕️ 50+ Jenis Alat</h4><p>Lengkap dari tenda hingga kompor.</p></div>
+        <div class="keunggulan-item"><h4>🤝 Bisa Sewa atau Beli</h4><p>Fleksibel sesuai kebutuhan Anda.</p></div>
+        <div class="keunggulan-item"><h4>📍 Lokasi Strategis</h4><p>Dekat kampus & pusat kota Surabaya.</p></div>
+        <div class="keunggulan-item"><h4>💰 Harga Kompetitif</h4><p>Kualitas terbaik di kelasnya.</p></div>
+    </div>
+</section>
+
+<!-- Syarat & Ketentuan (Mirip Nona Petualang) -->
+<section class="container" id="syarat">
+    <h2 class="section-title">📜 Syarat & Ketentuan Sewa</h2>
+    <div class="syarat-box">
+        <h3>🕒 Perhitungan Sewa</h3>
+        <p>Minimal sewa 2 hari. Bebas ambil & kembalikan jam 09.00-22.00. Terlambat = tambah hari sewa.</p>
+        <h3>🆔 Jaminan Identitas</h3>
+        <p>KTP/SIM asli. Untuk warga luar Surabaya perlu identitas tambahan (KTM/Kartu Kerja). Pelajar bisa pakai KK + Kartu Pelajar.</p>
+        <h3>📆 Booking & DP</h3>
+        <p>Booking via WhatsApp minimal H-2, DP 50%. Pembatalan H-2 refund 100%, H-1 atau hari H tidak refund tapi bisa dipakai 1 bulan.</p>
+        <h3>🧺 Laundry Alat Outdoor</h3>
+        <p>Kami juga menerima jasa cuci alat outdoor dengan garansi bersih & wangi.</p>
+    </div>
+</section>
+
+<!-- Testimoni -->
+<section class="container">
+    <h2 class="section-title">💬 Kata Pelanggan</h2>
+    <div class="testimoni-grid">
+        <div class="testimoni-item"><p>"Peralatan lengkap, bersih, dan pelayanannya ramah. Recomended!"</p><h4>- Dimas S.</h4></div>
+        <div class="testimoni-item"><p>"Bisa sewa atau beli, fleksibel banget. Harga terjangkau."</p><h4>- Rina W.</h4></div>
+        <div class="testimoni-item"><p>"Admin fast respon, barang berkualitas. Makin cinta outdoor."</p><h4>- Andi P.</h4></div>
+    </div>
+</section>
+
+<!-- Kontak -->
+<section class="container" id="kontak">
+    <h2 class="section-title">📞 Hubungi Kami</h2>
+    <div class="form-kontak">
+        <form id="contactForm">
+            <input type="text" id="nama" placeholder="Nama Anda" required>
+            <input type="email" id="email" placeholder="Email / No. WhatsApp" required>
+            <textarea rows="4" placeholder="Tanyakan ketersediaan alat, harga sewa/beli, atau booking..." required></textarea>
+            <button type="submit">Kirim Pesan</button>
+            <p style="font-size: 0.8rem; margin-top: 15px; text-align: center;">Atau langsung chat WhatsApp kami</p>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>📍 Depan Masjid Baiturrahmah No.67, RT.01/RW.04, Kepoh, Tohudan, Kec. Colomadu, Kabupaten Karanganyar, Jawa Tengah 57173</p>
+    <p>📞 082 298 146 771 (WA only) | Buka 09.00 - 22.00 WIB (Jumat tutup jam 11.30-13.00)</p>
+    <p>© 2025 Majlisoutdoor.id - Sewa & Jual Alat Outdoor Surabaya</p>
+</footer>
+
+<!-- Tombol WhatsApp Mengambang -->
+<a href="https://wa.me/6282298146771?text=Halo%20Majlisoutdoor,%20saya%20mau%20tanya%20sewa%20alat" class="whatsapp-float" target="_blank">
+    💬 Chat WA
+</a>
+
+<script>
+    // Smooth scroll untuk navigasi
+    document.querySelectorAll('nav a, .hero a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId && targetId !== '#' && targetId.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(targetId);
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+    
+    // Form kontak simulasi
+    const form = document.getElementById('contactForm');
+    if(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Terima kasih! Pesan Anda akan segera direspon via WhatsApp.');
+            form.reset();
+        });
+    }
+</script>
+</body>
+</html>
